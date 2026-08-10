@@ -95,10 +95,10 @@ function CategoriesContent() {
     };
 
     return (
-        <main className="categories-page-container" style={{ padding: '12px 0', minHeight: '80vh', background: '#fcfdfe' }}>
+        <main className="categories-page-container" style={{ padding: '12px 0', minHeight: '80vh', background: '#fcfdfe', width: '100%', overflowX: 'hidden', boxSizing: 'border-box' }}>
             
             {/* Inner Wrapper */}
-            <div style={{ width: '100%', maxWidth: '1440px', margin: '0 auto', padding: '0 24px' }}>
+            <div style={{ width: '100%', maxWidth: '1440px', margin: '0 auto', padding: '0 24px', boxSizing: 'border-box' }}>
                 
 
                 {/* Section Title */}
@@ -255,7 +255,7 @@ function CategoriesContent() {
                             const bgImage = parent.image_url || getParentFallbackImage(parent.name);
 
                             return (
-                                <div key={parent.id} style={{ border: "1px solid var(--border)", borderRadius: "12px", background: "#ffffff", overflow: "hidden", boxShadow: "var(--shadow-sm)" }}>
+                                <div key={parent.id} style={{ border: "1px solid var(--border)", borderRadius: "12px", background: "#ffffff", overflow: "hidden", boxShadow: "var(--shadow-sm)", boxSizing: "border-box" }}>
                                     {/* Parent Header */}
                                     <div 
                                         onClick={() => handleParentSelect(parent)}
@@ -266,10 +266,11 @@ function CategoriesContent() {
                                             padding: "12px 16px",
                                             cursor: "pointer",
                                             background: isExpanded ? "#f0fdfa" : "#ffffff",
-                                            transition: "all 0.2s ease"
+                                            transition: "all 0.2s ease",
+                                            boxSizing: "border-box"
                                         }}
                                     >
-                                        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                                        <div style={{ display: "flex", alignItems: "center", gap: "12px", boxSizing: "border-box" }}>
                                             <div style={{
                                                 width: "40px",
                                                 height: "40px",
@@ -290,9 +291,9 @@ function CategoriesContent() {
 
                                     {/* Subcategories drawer */}
                                     {isExpanded && (
-                                        <div style={{ padding: "16px", borderTop: "1px solid var(--border)", background: "#fcfdfe" }}>
+                                        <div style={{ padding: "16px", borderTop: "1px solid var(--border)", background: "#fcfdfe", boxSizing: "border-box" }}>
                                             {parentSubCats.length > 0 ? (
-                                                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
+                                                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px", boxSizing: "border-box" }}>
                                                     {parentSubCats.map(sub => (
                                                         <Link 
                                                             key={sub.id} 
@@ -303,18 +304,20 @@ function CategoriesContent() {
                                                                 background: "#ffffff",
                                                                 border: "1px solid var(--border)",
                                                                 borderRadius: "12px",
-                                                                padding: "10px",
+                                                                padding: "12px 16px",
                                                                 display: "flex",
                                                                 alignItems: "center",
-                                                                gap: "8px",
-                                                                boxShadow: "0 1px 3px rgba(0,0,0,0.01)"
+                                                                gap: "12px",
+                                                                boxShadow: "0 1px 3px rgba(0,0,0,0.01)",
+                                                                boxSizing: "border-box",
+                                                                minWidth: 0
                                                             }}>
                                                                 <img 
                                                                     src={sub.image_url || "/placeholder.png"} 
                                                                     alt={sub.name} 
-                                                                    style={{ width: "32px", height: "32px", borderRadius: "6px", objectFit: "cover" }}
+                                                                    style={{ width: "36px", height: "36px", borderRadius: "6px", objectFit: "cover", flexShrink: 0 }}
                                                                 />
-                                                                <span style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--text-main)", lineHeight: 1.2 }}>
+                                                                <span style={{ fontSize: "0.88rem", fontWeight: 600, color: "var(--text-main)", lineHeight: 1.3 }}>
                                                                     {sub.name}
                                                                 </span>
                                                             </div>
@@ -322,7 +325,7 @@ function CategoriesContent() {
                                                     ))}
                                                 </div>
                                             ) : (
-                                                <div style={{ textAlign: "center", padding: "12px", color: "var(--text-muted)", fontSize: "0.85rem" }}>
+                                                <div style={{ textAlign: "center", padding: "12px", color: "var(--text-muted)", fontSize: "0.85rem", boxSizing: "border-box" }}>
                                                     No subcategories found for {parent.name}.
                                                 </div>
                                             )}
@@ -608,7 +611,8 @@ function CategoriesContent() {
                         margin-top: 6px !important;
                     }
                     .request-banner {
-                        flex-direction: row !important;
+                        flex-direction: column !important;
+                        align-items: stretch !important;
                         padding: 16px !important;
                     }
                 }
