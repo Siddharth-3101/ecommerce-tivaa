@@ -1,6 +1,7 @@
 import ProductCard from "@/components/ProductCard";
 import Link from "next/link";
 import SortSelect from "@/components/SortSelect";
+import CategorySelect from "@/components/CategorySelect";
 import FiltersSidebar from "@/components/FiltersSidebar";
 import Heading from "@/components/Heading";
 import RelatedProductsSlider from "@/components/RelatedProductsSlider";
@@ -402,12 +403,24 @@ export default async function ProductsPage({ searchParams }) {
                         {/* Header bar inside right column */}
                         <div style={{
                             display: 'flex',
-                            justifyContent: 'flex-end',
+                            justifyContent: 'space-between',
                             alignItems: 'center',
                             marginBottom: '20px',
                             paddingBottom: '12px',
-                            borderBottom: '1px solid var(--border)'
+                            borderBottom: '1px solid var(--border)',
+                            gap: '16px',
+                            flexWrap: 'wrap'
                         }}>
+                            <div>
+                                {!showFilters && (
+                                    <CategorySelect
+                                        categories={categories}
+                                        currentCategory={category}
+                                        style={{ width: "260px" }}
+                                        maxWidth="260px"
+                                    />
+                                )}
+                            </div>
                             <SortSelect currentSort={sort} />
                         </div>
 

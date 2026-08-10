@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import Dropdown from "./Dropdown";
 
-export default function CategorySelect({ categories = [], currentCategory, currentSort }) {
+export default function CategorySelect({ categories = [], currentCategory, currentSort, style, maxWidth }) {
     const router = useRouter();
     const searchParams = useSearchParams();
 
@@ -28,6 +28,8 @@ export default function CategorySelect({ categories = [], currentCategory, curre
             categories={categories}
             currentCategory={currentCategory}
             onChange={handleSelect}
+            style={style}
+            maxWidth={maxWidth}
         />
     );
 }

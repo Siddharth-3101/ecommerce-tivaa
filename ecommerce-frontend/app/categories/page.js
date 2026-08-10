@@ -75,8 +75,13 @@ function CategoriesContent() {
     };
 
     const handleParentSelect = (parent) => {
-        setSelectedParent(parent);
-        router.push(`/categories?parent=${encodeURIComponent(parent.name)}`, { scroll: false });
+        if (selectedParent?.id === parent.id) {
+            setSelectedParent(null);
+            router.push(`/categories`, { scroll: false });
+        } else {
+            setSelectedParent(parent);
+            router.push(`/categories?parent=${encodeURIComponent(parent.name)}`, { scroll: false });
+        }
     };
 
     const scrollCarousel = (direction) => {
@@ -101,7 +106,9 @@ function CategoriesContent() {
                     Shop by Category
                 </Heading>
 
-                {/* Categories Carousel Section */}
+                {/* Desktop categories layout */}
+                <div className="desktop-categories-view">
+                    {/* Categories Carousel Section */}
                 <div style={{ position: 'relative', marginBottom: '20px', display: 'flex', alignItems: 'center' }}>
                     {parents.length > 2 && (
                         <Button 
@@ -237,6 +244,95 @@ function CategoriesContent() {
                         <p style={{ margin: 0, fontSize: '0.95rem' }}>No subcategories found for {selectedParent?.name}.</p>
                     </div>
                 )}
+                </div>
+
+                {/* Mobile view accordion */}
+                <div className="mobile-categories-view" style={{ display: "none" }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "12px" }}>
+                        {parents.map(parent => {
+                            const isExpanded = selectedParent?.id === parent.id;
+                            const parentSubCats = categories.filter(c => Number(c.parent_id) === Number(parent.id));
+                            const bgImage = parent.image_url || getParentFallbackImage(parent.name);
+
+                            return (
+                                <div key={parent.id} style={{ border: "1px solid var(--border)", borderRadius: "12px", background: "#ffffff", overflow: "hidden", boxShadow: "var(--shadow-sm)" }}>
+                                    {/* Parent Header */}
+                                    <div 
+                                        onClick={() => handleParentSelect(parent)}
+                                        style={{
+                                            display: "flex",
+                                            alignItems: "center",
+                                            justifyContent: "space-between",
+                                            padding: "12px 16px",
+                                            cursor: "pointer",
+                                            background: isExpanded ? "#f0fdfa" : "#ffffff",
+                                            transition: "all 0.2s ease"
+                                        }}
+                                    >
+                                        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                                            <div style={{
+                                                width: "40px",
+                                                height: "40px",
+                                                borderRadius: "8px",
+                                                backgroundImage: `url(${bgImage})`,
+                                                backgroundSize: "cover",
+                                                backgroundPosition: "center",
+                                                flexShrink: 0
+                                            }} />
+                                            <span style={{ fontWeight: 600, fontSize: "0.95rem", color: isExpanded ? "#0d9488" : "var(--text-main)" }}>
+                                                {parent.name}
+                                            </span>
+                                        </div>
+                                        <span style={{ color: isExpanded ? "#0d9488" : "var(--text-muted)", fontSize: "0.8rem", fontWeight: "bold" }}>
+                                            {isExpanded ? "▲" : "▼"}
+                                        </span>
+                                    </div>
+
+                                    {/* Subcategories drawer */}
+                                    {isExpanded && (
+                                        <div style={{ padding: "16px", borderTop: "1px solid var(--border)", background: "#fcfdfe" }}>
+                                            {parentSubCats.length > 0 ? (
+                                                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "12px" }}>
+                                                    {parentSubCats.map(sub => (
+                                                        <Link 
+                                                            key={sub.id} 
+                                                            href={`/category/${slugify(parent.name)}/${slugify(sub.name)}`}
+                                                            style={{ textDecoration: 'none' }}
+                                                        >
+                                                            <div style={{
+                                                                background: "#ffffff",
+                                                                border: "1px solid var(--border)",
+                                                                borderRadius: "12px",
+                                                                padding: "10px",
+                                                                display: "flex",
+                                                                alignItems: "center",
+                                                                gap: "8px",
+                                                                boxShadow: "0 1px 3px rgba(0,0,0,0.01)"
+                                                            }}>
+                                                                <img 
+                                                                    src={sub.image_url || "/placeholder.png"} 
+                                                                    alt={sub.name} 
+                                                                    style={{ width: "32px", height: "32px", borderRadius: "6px", objectFit: "cover" }}
+                                                                />
+                                                                <span style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--text-main)", lineHeight: 1.2 }}>
+                                                                    {sub.name}
+                                                                </span>
+                                                            </div>
+                                                        </Link>
+                                                    ))}
+                                                </div>
+                                            ) : (
+                                                <div style={{ textAlign: "center", padding: "12px", color: "var(--text-muted)", fontSize: "0.85rem" }}>
+                                                    No subcategories found for {parent.name}.
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
 
                 {/* Custom Request Banner */}
                 <div style={{
@@ -514,6 +610,20 @@ function CategoriesContent() {
                     .request-banner {
                         flex-direction: row !important;
                         padding: 16px !important;
+                    }
+                }
+                .desktop-categories-view {
+                    display: block !important;
+                }
+                .mobile-categories-view {
+                    display: none !important;
+                }
+                @media (max-width: 768px) {
+                    .desktop-categories-view {
+                        display: none !important;
+                    }
+                    .mobile-categories-view {
+                        display: block !important;
                     }
                 }
             `}} />
