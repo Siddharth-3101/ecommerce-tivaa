@@ -48,6 +48,21 @@ function CategoriesContent() {
             });
     }, [searchParams]);
 
+    useEffect(() => {
+        if (selectedParent) {
+            if (typeof window !== "undefined" && window.innerWidth <= 768) {
+                const element = document.getElementById(`category-item-${selectedParent.id}`);
+                if (element) {
+                    setTimeout(() => {
+                        const yOffset = -70; // Adjust for sticky header
+                        const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                    }, 150);
+                }
+            }
+        }
+    }, [selectedParent]);
+
     if (loading) {
         return (
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh' }}>
@@ -255,7 +270,11 @@ function CategoriesContent() {
                             const bgImage = parent.image_url || getParentFallbackImage(parent.name);
 
                             return (
-                                <div key={parent.id} style={{ border: "1px solid var(--border)", borderRadius: "12px", background: "#ffffff", overflow: "hidden", boxShadow: "var(--shadow-sm)", boxSizing: "border-box" }}>
+                                <div 
+                                    key={parent.id} 
+                                    id={`category-item-${parent.id}`}
+                                    style={{ border: "1px solid var(--border)", borderRadius: "12px", background: "#ffffff", overflow: "hidden", boxShadow: "var(--shadow-sm)", boxSizing: "border-box" }}
+                                >
                                     {/* Parent Header */}
                                     <div 
                                         onClick={() => handleParentSelect(parent)}
